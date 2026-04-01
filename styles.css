@@ -1,0 +1,164 @@
+/* =========================
+   BASIC RESET
+   Removes default browser spacing
+========================= */
+
+* {
+  box-sizing: border-box; /* Makes width include padding */
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   BODY STYLES
+   Global typography + colors
+========================= */
+
+body {
+  font-family: Georgia, Serif;
+  background: #f2f2f2;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 1.5rem 1rem;
+    animation: color-change 1s infinite;
+}
+
+@keyframes color-change {
+  0% { color: red; }
+  50% { color: blue; }
+  100% { color: red; }
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+/* Remove default bullet points */
+nav ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+/* Space out links vertically (mobile) */
+nav li {
+  margin: 0.5rem 0;
+}
+
+/* Style links */
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   GRID LAYOUT (MOBILE FIRST)
+   Default = 1 column
+========================= */
+
+.grid {
+  display: grid; /* Turns this into a grid container */
+
+  grid-template-columns: 1fr;
+  /* 1fr = one flexible column */
+
+  gap: 1rem; /* Space between boxes */
+  padding: 1rem;
+}
+
+/* =========================
+   CONTENT BOXES
+========================= */
+div {
+  width: 100px;
+  height: 100px;
+  background-color: red;
+  animation-name: myAnimation;
+  animation-duration: 4s;
+}
+
+@keyframes myAnimation {
+  from {background-color: red;}
+  to {background-color: yellow;}
+}
+div {  width: 100px;
+  height: 100px;
+  background-color: red;
+  transition: width 2s;}
+  div:hover {width:300px;}
+.box {
+  background: pink;
+  padding: 1.5rem;
+  border-radius: 6px;
+
+  /* Subtle shadow for depth */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.box h2 {
+  margin-bottom: 0.5rem;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #222;
+  color: white;
+  margin-top: 2rem;
+}
+
+/* =========================
+   MEDIA QUERIES
+   Add columns as screen gets larger
+========================= */
+
+/* Tablet: 2 columns */
+@media (min-width: 600px) {
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* Creates 2 equal columns */
+  }
+
+  /* Turn nav into horizontal layout */
+  nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  nav li {
+    margin: 0;
+  }
+}
+
+/* Laptop: 3 columns */
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large screens: 4 columns */
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
